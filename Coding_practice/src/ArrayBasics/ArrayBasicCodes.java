@@ -7,8 +7,8 @@ class Codechef
 	public static void main (String[] args) throws java.lang.Exception
 	{   
 	    Scanner sc = new Scanner(System.in);
-	    int[] arr = {1,-2,0,4};
-	    int target = 8;
+	    int[] arr = {1,2,3,4};
+	    int target = 2;
 // 		System.out.println("Sum Array Elements : " + sumArrayElements(arr));
 // 		System.out.println("maxElements : " + maxElements(arr));
 // 		System.out.println("minElement : " + minElement(arr));
@@ -23,7 +23,10 @@ class Codechef
 //      System.out.println("Last Occurrence of a Number : " + lastOccurance(arr,target));
 //      System.out.println("Average of Array : " + AverageArray(arr));
 //      elementsEvenIndexes(arr);
-        positiveNegativeAndZero(arr);
+        // positiveNegativeAndZero(arr);
+        leftRotate(arr);
+        rightRotate(arr);
+        rotateByK(arr, target);
 
 	}
 	
@@ -230,4 +233,50 @@ class Codechef
     }
     
     //Left Rotate by One
+    public static void leftRotate(int[] arr){
+        int n = arr.length;
+        int temp = arr[0];
+		
+		for(int i=0; i<n-1; i++) {
+			arr[i] = arr[i+1];
+		}
+		
+		arr[n-1] = temp;
+		
+// 		for(int i=0; i<n; i++) {
+			System.out.println(Arrays.toString(arr));
+// 		}
+	
+    }
+    
+    //Right Rotate by One
+    public static void rightRotate(int[] arr){
+        int n = arr.length;
+        int temp = arr[n-1];
+        
+        for (int i = n - 1; i > 0; i--) {
+			arr[i] = arr[i - 1];
+		}
+
+		arr[0] = temp;
+
+		System.out.println(Arrays.toString(arr));
+    }
+    
+    //Rotate Array by K
+    public static void rotateByK(int[] arr, int k){
+        int n = arr.length;
+        k = k % n;
+
+		for (int j = 0; j < k; j++) {
+		    int temp = arr[n - 1];
+
+		    for (int i = n - 1; i > 0; i--) {
+		        arr[i] = arr[i - 1];
+		    }
+
+		    arr[0] = temp;
+		}
+		System.out.print(Arrays.toString(arr));
+    }
 }
